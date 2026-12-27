@@ -1,6 +1,6 @@
 import {createServer} from 'node:http';import {readFile} from 'node:fs/promises';import path from 'node:path';
 const root=path.join(import.meta.dirname,'dist'),port=Number(process.env.PORT||process.env.SERVER_PORT||8080);
-const types={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css'};
+const types={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.woff2':'font/woff2','.woff':'font/woff'};
 const server=createServer(async(req,res)=>{try{
  let file=path.join(root,path.normalize(new URL(req.url,'http://x').pathname));
  let body=file.startsWith(root)?await readFile(file).catch(()=>null):null;
